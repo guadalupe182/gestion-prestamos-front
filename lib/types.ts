@@ -13,6 +13,7 @@ export interface Cliente {
   email: string;
   edad: number;
   tipoCliente: TipoCliente;
+  tenantId?: string;
 }
 
 export interface CreateClienteRequest {
@@ -20,6 +21,20 @@ export interface CreateClienteRequest {
   email: string;
   edad: number;
   tipoCliente: TipoCliente;
+}
+
+export interface Prestamo {
+  id: string;
+  monto: number;
+  clienteId: string;
+  fecha: string;
+  estado: EstadoPrestamo;
+  tenantId?: string;
+}
+
+export interface CreatePrestamoRequest {
+  monto: number;
+  clienteId: string;
 }
 
 // Client del flujo JPA (/api/loans)
