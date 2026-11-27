@@ -13,6 +13,16 @@ export interface Cliente {
   email: string;
   edad: number;
   tipoCliente: TipoCliente;
+  tenantId?: string;
+}
+
+export interface Prestamo {
+  id: string;
+  monto: number;
+  clienteId: string;
+  fecha: string;
+  estado: EstadoPrestamo;
+  tenantId?: string;
 }
 
 export interface CreateClienteRequest {
