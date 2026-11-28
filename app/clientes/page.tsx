@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "@/lib/api";
+import { getErrorMessage } from "@/lib/errors";
 import { exportToExcel, parseExcelFile } from "@/lib/excel";
 import type { Cliente, CreateClienteRequest, TipoCliente } from "@/lib/types";
 
@@ -27,11 +28,7 @@ export default function ClientesPage() {
       const data = await apiFetch<Cliente[]>("/api/v1/clientes");
       setClientes(Array.isArray(data) ? data : []);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        setError("Se requiere iniciar sesión");
-      } else {
-        setError(err instanceof Error ? err.message : "Error al cargar clientes");
-      }
+      setError(getErrorMessage(err, "Error al cargar clientes"));
     } finally {
       setLoading(false);
     }
@@ -103,11 +100,7 @@ export default function ClientesPage() {
       setForm({ nombre: "", email: "", edad: 18, tipoCliente: "REGULAR" });
       await loadClientes();
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        setError("Se requiere iniciar sesión");
-      } else {
-        setError(err instanceof Error ? err.message : "Error al crear cliente");
-      }
+      setError(getErrorMessage(err, "Error al crear cliente"));
     } finally {
       setSaving(false);
     }
@@ -302,6 +295,7 @@ export default function ClientesPage() {
                     required
                     type="number"
                     min={1}
+                    max={120}
                     value={form.edad}
                     onChange={(e) =>
                       setForm((f) => ({ ...f, edad: Number(e.target.value) }))

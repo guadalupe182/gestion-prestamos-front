@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api";
+import { getErrorMessage } from "@/lib/errors";
 import { useAuth } from "@/context/AuthContext";
 import type { AuthResponse } from "@/lib/types";
 
@@ -50,11 +51,7 @@ export default function LoginPage() {
         router.replace("/");
       }
     } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message || "Ocurrió un error. Intenta de nuevo.");
-      } else {
-        setError("Ocurrió un error. Intenta de nuevo.");
-      }
+      setError(getErrorMessage(err, "No se pudo conectar con el servidor. Intenta de nuevo."));
     } finally {
       setLoading(false);
     }
