@@ -1,3 +1,5 @@
+import { clearToken } from "@/lib/auth";
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "https://prestamos-api.gdevsoftware.com";
 
@@ -40,6 +42,12 @@ export async function apiFetch<T = unknown>(
       detail = body?.message ?? body?.error ?? detail;
     } catch {
       // ignore
+    }
+    if (res.status === 401) {
+      clearToken();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("auth:expired"));
+      }
     }
     throw new ApiError(res.status, detail || `Error ${res.status}`);
   }

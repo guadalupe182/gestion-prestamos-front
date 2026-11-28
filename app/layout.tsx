@@ -4,6 +4,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { LicenseProvider } from "@/context/LicenseContext";
 import Navbar from "@/components/Navbar";
 import RouteGuard from "@/components/RouteGuard";
+import SessionExpiredHandler from "@/components/SessionExpiredHandler";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-slate-50 text-slate-900 flex flex-col">
         <LicenseProvider>
           <AuthProvider>
+            <SessionExpiredHandler />
             <Navbar />
             <main className="flex-1">
               <RouteGuard>{children}</RouteGuard>
